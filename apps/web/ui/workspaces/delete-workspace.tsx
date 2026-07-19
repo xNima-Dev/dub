@@ -41,16 +41,21 @@ export default function DeleteWorkspace() {
         })}
       />
 
-      <div className="flex items-center justify-start bg-red-50 p-3 sm:justify-end">
-        <div>
+      <div className={cn(
+      "flex items-center justify-start bg-red-50 p-4 sm:p-6 sm:justify-end",
+      {
+        "bg-neutral-50": permissionsError,
+      },
+      )}
+      >
           <Button
             text="Delete Workspace"
             variant="danger"
             onClick={() => setShowDeleteWorkspaceModal(true)}
             disabledTooltip={permissionsError || undefined}
           />
-        </div>
       </div>
+
     </div>
   );
 }
